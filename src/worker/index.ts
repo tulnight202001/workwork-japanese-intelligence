@@ -18,14 +18,14 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname === "/api/health") return json({ ok: true, app: env.APP_NAME });
-      if (url.pathname === "/api/query" && request.method === "POST") return handleQuery(request, env);
-      if (url.pathname === "/api/teacher/login" && request.method === "POST") return handleTeacherLogin(request, env);
+      if (url.pathname === "/api/query" && request.method === "POST") return await handleQuery(request, env);
+      if (url.pathname === "/api/teacher/login" && request.method === "POST") return await handleTeacherLogin(request, env);
       if (url.pathname === "/api/teacher/logout" && request.method === "POST") return handleTeacherLogout();
       if (url.pathname === "/api/teacher/me" && request.method === "GET") return json({ authenticated: await requireTeacher(env, request) });
-      if (url.pathname === "/api/teacher/correction" && request.method === "POST") return withTeacher(request, env, handleCorrection);
-      if (url.pathname === "/api/teacher/verify" && request.method === "POST") return withTeacher(request, env, handleVerify);
-      if (url.pathname === "/api/teacher/sync" && request.method === "POST") return withTeacher(request, env, handleSync);
-      if (url.pathname === "/api/teacher/sync-status" && request.method === "GET") return withTeacher(request, env, async () => json(await getSyncStatus(env.DB)));
+      if (url.pathname === "/api/teacher/correction" && request.method === "POST") return await withTeacher(request, env, handleCorrection);
+      if (url.pathname === "/api/teacher/verify" && request.method === "POST") return await withTeacher(request, env, handleVerify);
+      if (url.pathname === "/api/teacher/sync" && request.method === "POST") return await withTeacher(request, env, handleSync);
+      if (url.pathname === "/api/teacher/sync-status" && request.method === "GET") return await withTeacher(request, env, async () => json(await getSyncStatus(env.DB)));
       if (url.pathname.startsWith("/api/")) return problem("找不到這個功能。", 404);
       if (request.method !== "GET" && request.method !== "HEAD") return problem("不支援的請求方式。", 405);
       return serveAsset(env, request);

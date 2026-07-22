@@ -33,6 +33,27 @@ ${context ? `\n補充上下文：\n${context}` : ""}
 - 不需要 JLPT 等級。
 - 不適用、沒有把握或空白的欄位不要硬塞。
 - 若多讀音、多義或缺上下文，標成 medium 或 low，並只顯示可靠欄位。
+
+只回傳符合以下 TypeScript 形狀的 JSON，不要 Markdown：
+{
+  "type": "word",
+  "term": "日文表記",
+  "reading": "假名，可省略",
+  "partOfSpeech": "詞性，可省略",
+  "chineseMeanings": ["必要且精簡的台灣繁體中文意思"],
+  "japaneseDefinition": "自然日文定義，可省略",
+  "usage": ["使用方式，可空陣列"],
+  "commonCollocations": ["常見搭配，可空陣列"],
+  "particles": ["常搭配助詞，可空陣列"],
+  "registerNotes": ["語體差異，可空陣列"],
+  "transitivity": {"kind":"intransitive|transitive|both|not_applicable","counterpart":"可省略","note":"可省略"},
+  "similarWords": [{"word":"相似詞","difference":"差異"}],
+  "confusingWords": [{"word":"易混淆詞","caution":"提醒"}],
+  "commonMistakes": ["常見誤用，可空陣列"],
+  "limitations": ["使用限制，可空陣列"],
+  "examples": ["自然日文例句1","自然日文例句2","自然日文例句3","自然日文例句4"],
+  "confidence": {"confidence":"high|medium|low","uncertaintyReasons":[],"needsContext":false,"hasMultipleReadingsOrMeanings":false,"reliableFields":["term"],"hiddenFields":[]}
+}
 `;
 
   if (mode === "composition") return `${shared}
@@ -45,6 +66,22 @@ ${context ? `\n補充上下文：\n${context}` : ""}
 - 老師建議不得偷偷放入完成句。
 - 不得把完整句子切段排列，讓學生能直接拼出答案。
 語序骨架必須像「［時間］に、［場所］で、［人物］が［動作］。」這種抽象模板。
+
+只回傳符合以下 TypeScript 形狀的 JSON，不要 Markdown：
+{
+  "type": "composition",
+  "inputSummary": "簡短概括，不是完整日文答案",
+  "keywords": [{"word":"日文關鍵字","kana":"假名，可省略","meaning":"必要中文詞義"}],
+  "grammar": [{"pattern":"文法","hint":"提示"}],
+  "particles": [{"particle":"助詞","functionHint":"功能提示"}],
+  "tenseHints": ["時態提示，可空陣列"],
+  "structureSkeletons": ["［時間］に、［人物］が［動作］。"],
+  "toneAndContext": ["語氣與場合，可空陣列"],
+  "naturalnessNotes": ["自然度提醒，可空陣列"],
+  "commonPitfalls": ["容易犯錯，可空陣列"],
+  "teacherAdvice": "老師建議，不得放完整答案",
+  "confidence": {"confidence":"high|medium|low","uncertaintyReasons":[],"needsContext":false,"hasMultipleReadingsOrMeanings":false,"reliableFields":["keywords"],"hiddenFields":[]}
+}
 `;
 
   return `${shared}
@@ -56,6 +93,24 @@ ${context ? `\n補充上下文：\n${context}` : ""}
 - 不得提供等同完整翻譯的中文摘要。
 - 不得使用「這句話的意思是……」。
 - 不得把每一段中文依序列出使其合起來就是完整翻譯。
+
+只回傳符合以下 TypeScript 形狀的 JSON，不要 Markdown：
+{
+  "type": "reading",
+  "inputSummary": "簡短概括，不是完整中文翻譯",
+  "keywords": [{"word":"關鍵日文","kana":"假名，可省略","meaningInContext":"此句必要中文意思"}],
+  "grammarStructures": [{"pattern":"文法結構","role":"作用提示"}],
+  "particleFunctions": [{"particle":"助詞","functionHint":"功能提示"}],
+  "modifiers": ["修飾關係，可空陣列"],
+  "clauseBreakdown": ["子句切分，可空陣列"],
+  "omittedElementHints": ["省略提示，可空陣列"],
+  "subjectObjectHints": ["主語受詞判斷方向，可空陣列"],
+  "readingOrder": ["拆解順序提示，可空陣列"],
+  "comprehensionHints": ["理解提示，可空陣列"],
+  "commonMisreadings": ["容易誤判，可空陣列"],
+  "teacherAdvice": "老師建議，不得放完整翻譯",
+  "confidence": {"confidence":"high|medium|low","uncertaintyReasons":[],"needsContext":false,"hasMultipleReadingsOrMeanings":false,"reliableFields":["keywords"],"hiddenFields":[]}
+}
 `;
 }
 

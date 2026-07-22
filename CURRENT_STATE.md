@@ -26,6 +26,18 @@
 - Cloudflare `workers.dev` 子網域已設定為 `tulnight-workwork`。
 - 公開 URL 已由 Wrangler 回傳：`https://workwork-japanese-intelligence.tulnight-workwork.workers.dev`。
 - 本機命令列目前對該 URL 出現 TLS handshake / Schannel 問題，需使用 Chrome 實際開啟確認是否為本機命令列問題或 Cloudflare 憑證傳播尚未完成。
+- `/api/health` 已由使用者 Chrome 確認正常，Node REPL 也可讀取。
+- 已修正 Static Assets API 路由：`assets.run_worker_first` 包含 `/api/*`。
+- 已修正 Worker async error handling，避免 API 例外漏成 Cloudflare 1101 HTML。
+- 已完成正式端到端測試：
+  - 學生單字查詢 `食べる`：200，來源 cache/ai。
+  - 中文作文引導：200，不提供完整日文答案。
+  - 日文讀解引導：200，不提供完整中文翻譯。
+  - 教師登入：200，HttpOnly cookie 驗證通過。
+  - Google Sheet 立即同步：200。
+  - 教師修正寫入 D1 + Google Sheet：200，測試資料為停用。
+  - D1 `teacher_corrections`、`query_cache` 查詢正常。
+  - YUME 已確認答案：`食べる` 第二次查詢來源 `teacher_verified`。
 - 已通過：
   - `npm.cmd run check`
   - `npm.cmd run test`：2 files / 8 tests passed
@@ -34,13 +46,11 @@
 
 ## 目前阻塞
 
-需要使用者用 Chrome 開啟公開網址確認 HTTPS 是否已可用。
-
-原因：Wrangler 已成功部署並回傳 URL，但本機 PowerShell/Node/curl 對新 workers.dev 子網域握手失敗；DNS 已解析到 Cloudflare。
+尚未建立 GitHub repository 與 push。
 
 ## 下一步
 
-1. 使用者用 Chrome 開啟 `https://workwork-japanese-intelligence.tulnight-workwork.workers.dev/api/health`。
-2. 若 Chrome 可開，Codex 以使用者瀏覽器結果與 Worker logs 繼續端到端測試。
-3. 若 Chrome 也不可開，等待 Cloudflare 憑證傳播或改回/另設 workers.dev 子網域後重測。
-4. 完成後建立 GitHub repository 並 push。
+1. 建立 GitHub repository。
+2. Push 目前 commits。
+3. 更新 README / DEPLOYMENT / OPERATIONS 的正式 URL 與驗證結果。
+4. 最終交付公開網址、GitHub URL、版本與測試清單。

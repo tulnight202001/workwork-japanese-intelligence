@@ -36,3 +36,15 @@ npm run deploy
 - `/teacher` 可登入。
 - 教師修正可寫入 D1 與 Google Sheet。
 - 已確認答案再次查詢不呼叫 Gemini。
+
+## 第一版正式網址
+
+```text
+https://workwork-japanese-intelligence.tulnight-workwork.workers.dev
+```
+
+健康檢查：
+
+```text
+https://workwork-japanese-intelligence.tulnight-workwork.workers.dev/api/health
+```

@@ -16,6 +16,7 @@ export async function callGemini(env: Env, mode: Mode, query: string, prompt: st
   const repaired = await generate(env, repairPrompt, mode);
   const reparsed = parseAndValidate(repaired, query);
   if (reparsed.ok) return reparsed.value;
+  console.warn("AI response validation failed", reparsed.issues.slice(0, 8));
   throw new Error("AI 回覆未通過教學規則檢查。請稍後再試，或加入更多上下文重新查詢。");
 }
 

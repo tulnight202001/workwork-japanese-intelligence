@@ -11,6 +11,10 @@
 - 資料層：Cloudflare D1 保存教師修正、教師確認答案與一般快取。
 - Google Sheet：連接既有試算表 `YUME 日本語智庫｜修正資料`。
 
+## 公開網址
+
+https://workwork-japanese-intelligence.tulnight-workwork.workers.dev
+
 ## 技術架構
 
 - React + TypeScript + Vite
