@@ -15,6 +15,10 @@
 
 https://workwork-japanese-intelligence.tulnight-workwork.workers.dev
 
+## GitHub
+
+https://github.com/tulnight202001/workwork-japanese-intelligence
+
 ## 技術架構
 
 - React + TypeScript + Vite

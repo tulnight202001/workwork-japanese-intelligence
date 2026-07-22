@@ -46,11 +46,20 @@
 
 ## 目前阻塞
 
-尚未建立 GitHub repository 與 push。
+第一版主要交付已完成。尚需 YUME 做手機實機確認與教師實際內容修正。
 
 ## 下一步
 
-1. 建立 GitHub repository。
-2. Push 目前 commits。
-3. 更新 README / DEPLOYMENT / OPERATIONS 的正式 URL 與驗證結果。
-4. 最終交付公開網址、GitHub URL、版本與測試清單。
+1. YUME 使用 iPhone 開啟公開網址測試學生查詢。
+2. YUME 使用 `/teacher` 登入，建立一筆正式教師修正。
+3. 第二版功能依 `SECOND_PHASE.md` 評估。
+
+## GitHub
+
+Repository：
+
+```text
+https://github.com/tulnight202001/workwork-japanese-intelligence
+```
+
+Visibility：Public
