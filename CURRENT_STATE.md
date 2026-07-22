@@ -23,7 +23,9 @@
 - 已設定 Cloudflare Secrets `GOOGLE_SERVICE_ACCOUNT_EMAIL` 與 `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`。
 - 已用 `scripts/check-service-account-sheets.mjs` 驗證 Service Account 可讀取指定 Google Sheet。
 - 已執行 `wrangler deploy`，Worker 程式與 assets 已成功上傳。
-- Cloudflare 尚未註冊 `workers.dev` 子網域，因此目前沒有公開 workers.dev URL。
+- Cloudflare `workers.dev` 子網域已設定為 `tulnight-workwork`。
+- 公開 URL 已由 Wrangler 回傳：`https://workwork-japanese-intelligence.tulnight-workwork.workers.dev`。
+- 本機命令列目前對該 URL 出現 TLS handshake / Schannel 問題，需使用 Chrome 實際開啟確認是否為本機命令列問題或 Cloudflare 憑證傳播尚未完成。
 - 已通過：
   - `npm.cmd run check`
   - `npm.cmd run test`：2 files / 8 tests passed
@@ -32,13 +34,13 @@
 
 ## 目前阻塞
 
-需要使用者在 Cloudflare 註冊帳號的 `workers.dev` 子網域。
+需要使用者用 Chrome 開啟公開網址確認 HTTPS 是否已可用。
 
-原因：Wrangler 已上傳 Worker，但 Cloudflare 帳號尚未完成 workers.dev onboarding。Wrangler 在非互動環境不能替帳號選定子網域。
+原因：Wrangler 已成功部署並回傳 URL，但本機 PowerShell/Node/curl 對新 workers.dev 子網域握手失敗；DNS 已解析到 Cloudflare。
 
 ## 下一步
 
-1. 使用者到 Cloudflare Workers onboarding 註冊 workers.dev 子網域。
-2. Codex 重新執行 `wrangler deploy`。
-3. 取得公開 URL 後進行端到端測試：學生查詢、教師登入、教師修正、Google Sheet 寫入、D1 快取與確認答案。
+1. 使用者用 Chrome 開啟 `https://workwork-japanese-intelligence.tulnight-workwork.workers.dev/api/health`。
+2. 若 Chrome 可開，Codex 以使用者瀏覽器結果與 Worker logs 繼續端到端測試。
+3. 若 Chrome 也不可開，等待 Cloudflare 憑證傳播或改回/另設 workers.dev 子網域後重測。
 4. 完成後建立 GitHub repository 並 push。
