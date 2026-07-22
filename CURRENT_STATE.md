@@ -17,6 +17,9 @@
 - 已建立 Google Sheets API 服務帳戶連線程式，但尚未設定帳號秘密資料。
 - 已將 Gemini 模型設定集中為 `gemini-3.6-flash`。
 - 舊 Key 已安全測試：可呼叫 `gemini-3.6-flash`，但尚未由 Google AI Studio Key Type 欄位確認是否為 Auth key。
+- 使用者已在 Google AI Studio 建立新 Key；已設定 Cloudflare Secret `GEMINI_API_KEY`。
+- 已自動產生並設定 Cloudflare Secret `SESSION_SECRET`。
+- 已從剪貼簿讀取教師密碼，轉成 SHA-256 hash 後設定 Cloudflare Secret `TEACHER_PASSWORD_HASH`。
 - 已通過：
   - `npm.cmd run check`
   - `npm.cmd run test`：2 files / 8 tests passed
@@ -25,21 +28,17 @@
 
 ## 目前阻塞
 
-需要使用者登入 Google AI Studio 檢查舊 Gemini Key 的 Key Type。
+需要使用者建立 Google Cloud Service Account，下載 JSON key，並把指定 Google Sheet 分享給該 service account。
 
-原因：Google 官方文件說 2026 年 9 月起 Gemini API 將拒絕 Standard keys，必須遷移到 Auth keys。API 呼叫成功只能證明 Key 目前可用，不能證明 Key Type。
+原因：教師修正功能必須由 Cloudflare Worker 讀寫私人 Google Sheet。Worker 需要 service account email 與 private key，並且該 service account 必須被加入試算表共用名單。
 
 尚未完成的 Secrets：
 
-- `GEMINI_API_KEY`：需先確認舊 Key 是 Auth key，或建立新 Auth key。
-- `TEACHER_PASSWORD_HASH`：需要使用者提供教師密碼或同意由 Codex 產生臨時密碼。
-- `SESSION_SECRET`：可由 Codex 產生。
 - `GOOGLE_SERVICE_ACCOUNT_EMAIL` / `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`：需使用者在 Google Cloud 建立 Service Account，啟用 Sheets API，並把試算表分享給該帳戶。
 
 ## 下一步
 
-1. 使用者檢查 Google AI Studio Key Type。
-2. 若舊 Key 是 Auth key，將它設定為 Cloudflare Secret `GEMINI_API_KEY`。
-3. 若舊 Key 是 Standard key，建立新 Auth key 並設定為 Cloudflare Secret。
-4. 接著設定教師密碼與 Google Service Account。
-5. 完成 secrets 後部署 Worker 並進行公開網址端到端測試。
+1. 使用者建立 Google Service Account JSON key。
+2. 使用者把試算表分享給 service account email，權限設為 Editor。
+3. Codex 從私密檔案或剪貼簿讀取 JSON key，設定 Cloudflare Secrets。
+4. 部署 Worker 並進行公開網址端到端測試。
