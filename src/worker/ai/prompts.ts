@@ -31,6 +31,8 @@ ${context ? `\n補充上下文：\n${context}` : ""}
 - 例句只顯示自然日文，不附中文翻譯或逐句解釋。
 - 原則上四句例句；若四句會重複或不自然，至少三句。
 - 不需要 JLPT 等級。
+- 不要建立獨立的「常搭配助詞」欄位；若是文法類詞語且助詞資訊真的有幫助，請放在 usage 或 limitations 裡簡短說明。
+- 如果學生輸入的是中文詞語，chineseMeanings 仍需以最小內容填入以符合格式，但前端會隱藏；不要為中文查詢擴寫一大段中文意思。
 - 不適用、沒有把握或空白的欄位不要硬塞。
 - 若多讀音、多義或缺上下文，標成 medium 或 low，並只顯示可靠欄位。
 
@@ -44,9 +46,8 @@ ${context ? `\n補充上下文：\n${context}` : ""}
   "japaneseDefinition": "自然日文定義，可省略",
   "usage": ["使用方式，可空陣列"],
   "commonCollocations": ["常見搭配，可空陣列"],
-  "particles": ["常搭配助詞，可空陣列"],
   "registerNotes": ["語體差異，可空陣列"],
-  "transitivity": {"kind":"intransitive|transitive|both|not_applicable","counterpart":"可省略","note":"可省略"},
+  "transitivity": {"kind":"intransitive|transitive|both|not_applicable","counterpart":"對應自他動詞，可省略","note":"用學生看得懂的台灣繁中補充，可省略"},
   "similarWords": [{"word":"相似詞","difference":"差異"}],
   "confusingWords": [{"word":"易混淆詞","caution":"提醒"}],
   "commonMistakes": ["常見誤用，可空陣列"],

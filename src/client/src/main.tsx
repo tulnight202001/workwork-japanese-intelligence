@@ -268,7 +268,7 @@ function ResultView({ envelope, onSpeak, teacher }: { envelope: QueryEnvelope<Ai
           這個詞或句子可能有不只一種讀音或用法。請貼上完整句子或前後文，以便判斷此處的意思。
         </div>
       )}
-      {result.type === "word" && <WordResultView result={result} onSpeak={onSpeak} />}
+      {result.type === "word" && <WordResultView result={result} query={envelope.query} onSpeak={onSpeak} />}
       {result.type === "composition" && <CompositionView result={result} />}
       {result.type === "reading" && <ReadingView result={result} />}
       {teacher && <details><summary>教師檢視資料來源</summary><pre>{JSON.stringify({ source: envelope.source, confidence: envelope.confidence }, null, 2)}</pre></details>}
@@ -276,7 +276,10 @@ function ResultView({ envelope, onSpeak, teacher }: { envelope: QueryEnvelope<Ai
   );
 }
 
-function WordResultView({ result, onSpeak }: { result: Extract<AiResult, { type: "word" }>; onSpeak: (text: string) => void }) {
+function WordResultView({ result, query, onSpeak }: { result: Extract<AiResult, { type: "word" }>; query: string; onSpeak: (text: string) => void }) {
+  const showChineseMeanings = shouldShowChineseMeanings(result, query);
+  const transitivityText = formatTransitivity(result.transitivity);
+
   return (
     <>
       <div className="word-head">
@@ -287,13 +290,12 @@ function WordResultView({ result, onSpeak }: { result: Extract<AiResult, { type:
         </div>
         <button className="speak" onClick={() => onSpeak(result.term)} aria-label="播放日文">▶</button>
       </div>
-      <Section title="中文意思"><ul>{result.chineseMeanings.map((item) => <li key={item}>{item}</li>)}</ul></Section>
+      {showChineseMeanings && <Section title="中文意思"><ul>{result.chineseMeanings.map((item) => <li key={item}>{item}</li>)}</ul></Section>}
       {result.japaneseDefinition && <Section title="日文定義"><p lang="ja">{result.japaneseDefinition}</p></Section>}
       <OptionalList title="使用方式" items={result.usage} />
       <OptionalList title="常見搭配" items={result.commonCollocations} />
-      <OptionalList title="常搭配的助詞" items={result.particles} />
       <OptionalList title="語體差異" items={result.registerNotes} />
-      {result.transitivity && result.transitivity.kind !== "not_applicable" && <Section title="自動詞／他動詞"><p>{result.transitivity.note || result.transitivity.kind}{result.transitivity.counterpart ? `；對應：${result.transitivity.counterpart}` : ""}</p></Section>}
+      {transitivityText && <Section title="自動詞／他動詞"><p>{transitivityText}</p></Section>}
       {result.similarWords.length > 0 && <Section title="相似詞差異">{result.similarWords.map((item) => <p key={item.word}><b lang="ja">{item.word}</b>：{item.difference}</p>)}</Section>}
       {result.confusingWords.length > 0 && <Section title="易混淆詞">{result.confusingWords.map((item) => <p key={item.word}><b lang="ja">{item.word}</b>：{item.caution}</p>)}</Section>}
       <OptionalList title="常見誤用" items={result.commonMistakes} />
@@ -303,6 +305,32 @@ function WordResultView({ result, onSpeak }: { result: Extract<AiResult, { type:
       </Section>
     </>
   );
+}
+
+function shouldShowChineseMeanings(result: Extract<AiResult, { type: "word" }>, query: string) {
+  if (!result.chineseMeanings.length) return false;
+  const normalizedQuery = query.normalize("NFKC").trim().replace(/\s+/g, "").toLowerCase();
+  const normalizedTerm = result.term.normalize("NFKC").trim().replace(/\s+/g, "").toLowerCase();
+  const hasKana = /[\u3040-\u30ff]/.test(query);
+  const hasCjk = /[\u3400-\u4dbf\u4e00-\u9fff]/.test(query);
+  const hasLatin = /[A-Za-z]/.test(query);
+  const looksLikeChineseLookup = hasCjk && !hasKana && !hasLatin && normalizedTerm !== normalizedQuery;
+  return !looksLikeChineseLookup;
+}
+
+function formatTransitivity(transitivity: Extract<AiResult, { type: "word" }>["transitivity"]) {
+  if (!transitivity || transitivity.kind === "not_applicable") return "";
+  const base: Record<string, string> = {
+    transitive: "他動詞：表示人對某個對象做動作。句子裡常會看到對象後面接「を」。",
+    intransitive: "自動詞：描述主語自己的動作、變化或狀態，不直接把動作加在某個對象上。",
+    both: "可作自動詞，也可作他動詞；要看句子裡是否有被動作影響的對象。"
+  };
+  const parts = [base[transitivity.kind] ?? ""];
+  if (transitivity.counterpart) parts.push(`對應詞：${transitivity.counterpart}`);
+  if (transitivity.note && !["transitive", "intransitive", "both", "not_applicable"].includes(transitivity.note.trim())) {
+    parts.push(transitivity.note);
+  }
+  return parts.filter(Boolean).join(" ");
 }
 
 function CompositionView({ result }: { result: Extract<AiResult, { type: "composition" }> }) {
