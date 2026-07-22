@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "workwork-japanese-intelligence",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-07-22",
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "workwork-japanese-intelligence-db",
+      "database_id": "9b6a2212-5ac9-4350-8244-9964659a951e"
+    }
+  ],
+  "vars": {
+    "APP_NAME": "WORKWORK AI 日本語智庫",
+    "GEMINI_MODEL": "gemini-3.6-flash",
+    "PROMPT_VERSION": "2026-07-22-v1",
+    "YUME_SPREADSHEET_ID": "1FJvUpCfpnxQeaz21qKCk7I-rbe4ei4O66uzuHK6K-dA",
+    "CACHE_TTL_DAYS": "30"
+  },
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  }
+}
